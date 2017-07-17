@@ -25,14 +25,22 @@ see /etc/init.d/apache2 status in mininet xterm hosts, from links https://10.0.0
 - mininet hosts share the same configuration, server is set in /etc/apache2/sitesenable/default-ssl.conf;
 - Test by using links with https://10.0.0.150 and https://10.0.0.200 and see wireshark getting to member of TLS VIP LBPool;
 
-TODO: 2 TLS VIPS?? which is picked??
-
 ## SYSTEM EVALUATION:
 NBI CORRECTNESS:
 - TLS TEST ABOVE;
-- WRR with WEIGHTS AND GRAPH of members picked;
-- Statistics test case with graph;
-- Health monitors??
+- WRR with WEIGHTS AND GRAPH of members picked:
+  iperf server on all the hosts (members of a pool), one iperf client sends 100 requests to them;
+  members with different weights, see results and compare % of requests answered by a particular member;
+  iperf-tcp.sh used to run 100 requests.
+
+- Statistics test case with graph:
+  iperf server on all the hosts of a pool, one iperf client with different loads on the request;
+  get results and see order of hosts picked and load at the time of the picking.
+
+- Health monitors:
+  enable health_config.sh and statistics.sh;
+  stop one of the links of the hosts under a pool;
+  see that the algorithm to pick members ignores it even tho it is supposed to be picked (STATISTICS POOL!). 
 
 LB PERFORMANCE:
 - Performance vs another LB??
