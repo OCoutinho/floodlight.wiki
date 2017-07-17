@@ -36,6 +36,8 @@ NBI CORRECTNESS:
 - Statistics test case with graph:
   iperf server on all the hosts of a pool, one iperf client with different loads on the request;
   get results and see order of hosts picked and load at the time of the picking.
+  IMPORTANT: Mention the portStatsCollector interval for collecting the bandwidth and that it can be set
+  through the REST API.
 
 - Health monitors:
   enable health_config.sh and statistics.sh;
