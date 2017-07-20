@@ -1,7 +1,7 @@
 # lbstats-monitors:
 ## BUGFIXES:
-LBMembers with the same address need to be in different pool in order for Statistics algorithm and Health monitors to work.
-Statistics algorithm improved, previously picked members list to make sure load is spread around other members.
+-LBMembers with the same address need to be in different pool in order for Statistics algorithm and Health monitors to work.
+-Statistics algorithm improved, previously picked members list to make sure load is spread around other members.
 
 Improvements of the NBI:
 - 1 pool 1 vip;
