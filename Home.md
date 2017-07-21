@@ -1,7 +1,7 @@
 # lbstats-monitors:
 ## BUGFIXES:
 - LBMembers with the same address need to be in different pool in order for Statistics algorithm and Health monitors to work.
-- Statistics algorithm improved, previously picked members list to make sure load is spread around other members.
+- Statistics algorithm improved, previously picked members list to make sure load is spread around other members. DUE TO PORTSTATS Message not having timestamp and switch does not directly message the BW, so it is estimated.  
 
 Improvements of the NBI:
 - 1 pool 1 vip;
@@ -37,7 +37,7 @@ NBI CORRECTNESS:
   iperf-tcp.sh used to run 100 requests.
 
 - Statistics test case with graph:
-  iperf server on all the hosts of a pool, one iperf client with different loads on the request;
+  iperf server on all the hosts of a pool, one or more iperf clients with different loads on the request;
   get results and see order of hosts picked and load at the time of the picking.
   IMPORTANT: Mention the portStatsCollector interval for collecting the bandwidth and that it can be set
   through the REST API.
