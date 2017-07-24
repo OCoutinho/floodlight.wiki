@@ -60,3 +60,4 @@ LB PERFORMANCE:
 - OF_MULTIPART_PORT_DESC: REQUEST= 84, multiplied by the number of switches in the network.
   REPLY= Depends on the number of ports connected to the switch: 1=148; 2=212; 3=276; 4=340; 5=404; 6=468; 7=532; Bytes
 - FAZER FUNÇÕES PARA CADA MENSAGEM!
+- Especular OF1.4 que é = OF1.5, e OF1.4 aprox. = OF1.3 :)
