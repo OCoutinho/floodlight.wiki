@@ -45,6 +45,7 @@ NBI CORRECTNESS:
 - Health monitors:
   enable health_config.sh and statistics.sh;
   stop one of the links of the hosts under a pool;
+  Print PoolMembersId to see that inactive member is not considered;
   see that the algorithm to pick members ignores it even tho it is supposed to be picked (STATISTICS POOL!). 
 
 LB PERFORMANCE:
