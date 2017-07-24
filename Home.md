@@ -56,7 +56,7 @@ LB PERFORMANCE:
 - OFPMP_FLOW: REQUEST=124; REPLY= 164 Bytes.
   This multiplies by the number of Switches in the network.
 - OF_MULTIPART_PORT_STATS: REQUEST=92, multiplied by the number of switches in the network.
-  REPLY= Depends on the number of ports connected to the switch: 2=308; 3=420; 4=532; 6=756; 7=868; Bytes
+  REPLY= Depends on the number of ports connected to the switch: 1=196; 2=308; 3=420; 4=532; 5=644; 6=756; 7=868; Bytes
 - OF_MULTIPART_PORT_DESC: REQUEST= 84, multiplied by the number of switches in the network.
-  REPLY= Depends on the number of ports connected to the switch: 2=212; 3=276; 4=340; 6=468; 7=532; Bytes
+  REPLY= Depends on the number of ports connected to the switch: 1=148; 2=212; 3=276; 4=340; 5=404; 6=468; 7=532; Bytes
 - FAZER FUNÇÕES PARA CADA MENSAGEM!
