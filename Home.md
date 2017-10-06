@@ -1,4 +1,4 @@
-# lbstats-monitors:
+# lbstats-monitors is the final  version of my project.
 ## BUGFIXES:
 - LBMembers with the same address need to be in different pool in order for Statistics algorithm and Health monitors to work.
 - Statistics algorithm improved, previously picked members list to make sure load is spread around other members. DUE TO PORTSTATS Message not having timestamp and switch does not directly message the BW, so it is estimated.  
