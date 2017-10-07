@@ -1,5 +1,3 @@
-# Floodlight LB API 
-
 ## VIPs
 ## Operation: Create VIP
 ### HTTP Verb: POST or PUT.
