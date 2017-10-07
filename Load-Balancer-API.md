@@ -1,6 +1,6 @@
 # Floodlight LB API 
 
-## **** VIPs
+## VIPs
 ## Operation: Create VIP
 ### HTTP Verb: POST or PUT.
 ### URI: /quantum/v1.0/vips/ 
@@ -52,7 +52,7 @@ If these values are not specified, they will be filled with default values. Howe
 
 
 
-##**** Pools
+## Pools
 ## Operation: Create Pool.
 ### HTTP Verb: POST or PUT.
 ### URI: /quantum/v1.0/pools/ 
@@ -152,7 +152,7 @@ If the Pool identified by the pool_id already has a monitor associated with, the
 ### Error Code: 404 (Not Found).
 ### Description: Select a pool and a member, increase weight of a member from that pool, and adjust other members weight, in order to have a biased towards this member, increasing its chances to be selected by the WRR algorithm.
 
-##**** Members
+## Members
 ## Operation: Create Member.
 ### HTTP Verb: POST or PUT.
 ### URI: /quantum/v1.0/members/ 
@@ -208,7 +208,7 @@ If the Pool identified by the pool_id does not exist, the member is not created 
 ### Error Code: None.
 
 
-##**** Monitors
+## Monitors
 ## Operation: Enable/Disable Monitors.
 ### HTTP Verb: POST or PUT.
 ### URI: /quantum/v1.0/health_monitors/"status"
