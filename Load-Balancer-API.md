@@ -1,13 +1,11 @@
 # Floodlight LB API 
 
-% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% VIPSS
-\begin{itemize} 
-\item \textbf{\huge VIPs}
-\item \textbf{Operation}: \textbf{Create VIP}.
-\item HTTP Verb: POST or PUT.
-\item URI: /quantum/v1.0/vips/ 
-\item Success: Returns the created VIP, showing its attributes in \ac{JSON} format. 
-\item Error Code: 400 (Bad Request).
+# VIPs
+## Operation: Create VIP
+### HTTP Verb: POST or PUT.
+### URI: /quantum/v1.0/vips/ 
+### Success: Returns the created VIP, showing its attributes in \ac{JSON} format. 
+### Error Code: 400 (Bad Request).
 
 The client can specify the following attributes in order to successfully create a VIP: 
 \item id: A string identifying the VIP.
