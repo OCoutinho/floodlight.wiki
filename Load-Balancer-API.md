@@ -7,7 +7,7 @@
 ### Success: Returns the created VIP, showing its attributes in JSON format. 
 ### Error Code: 400 (Bad Request).
 
-The client can specify the following attributes in order to successfully create a VIP: 
+### The client can specify the following attributes in order to successfully create a VIP: 
 ### id: A string identifying the VIP.
 ### name: The name of the VIP.
 ### protocol: The protocol for the pool associated with this VIP. Can be either TCP, UDP, ICMP or TLS.
@@ -21,14 +21,14 @@ The client can specify the following attributes in order to successfully create 
 ### Success: Returns the updated VIP, showing its attributes in JSON format. 
 ### Error Code: 400 (Bad Request).
 
-The client can specify the following attributes in order to successfully update a VIP: 
+### The client can specify the following attributes in order to successfully update a VIP: 
 ### id: A string identifying the VIP.
 ### name: The name of the VIP.
 ### protocol: The protocol for the pool associated with this VIP. Can be either TCP, UDP, ICMP or TLS.
 ### address: The VIP IP address to be publicly available to the clients.
 ### port: The port associated with the VIP.
 
-If these values are not specified, they will be filled with default values. However, if there is an error in the request, it will be responded with HTTP error message with code 400.
+### If these values are not specified, they will be filled with default values. However, if there is an error in the request, it will be responded with HTTP error message with code 400.
 
 ## Operation: Delete a VIP.
 ### HTTP Verb: DELETE.
@@ -59,7 +59,7 @@ If these values are not specified, they will be filled with default values. Howe
 ### Success: Returns the created Pool, showing its attributes in JSON format. 
 ### Error Code: 400 (Bad Request).
 
-The client can specify the following attributes in order to successfully create a Pool: 
+### The client can specify the following attributes in order to successfully create a Pool: 
 ### id: A string identifying the Pool.
 ### name: The name of the Pool.
 ### protocol: The protocol for the pool associated with this VIP. Can be either TCP, UDP, ICMP or TLS.
@@ -73,14 +73,14 @@ The client can specify the following attributes in order to successfully create 
 ### Success: Returns the updated Pool, showing its attributes in JSON format. 
 ### Error Code: 400 (Bad Request).
 
-The client can specify the following attributes in order to successfully update a Pool: 
+### The client can specify the following attributes in order to successfully update a Pool: 
 ### id: A string identifying the Pool.
 ### name: The name of the Pool.
 ### protocol: The protocol for the pool associated with this VIP. Can be either TCP, UDP, ICMP or TLS.
 ### vip\_id: The identifier of the VIP to be associated with this Pool.
 ### lbMethod: The algorithm to be used to distribute traffic between the servers. Can be either WRR, RR or Statistics. 
 
-If these values are not specified, they will be filled with default values. However, if there is an error in the request, it will be responded with HTTP error message with code 400.
+### If these values are not specified, they will be filled with default values. However, if there is an error in the request, it will be responded with HTTP error message with code 400.
 
 ## Operation: Delete a Pool.
 ### HTTP Verb: DELETE.
@@ -116,12 +116,12 @@ If these values are not specified, they will be filled with default values. Howe
 ### Success: Returns the updated Monitor, showing its attributes in JSON format. 
 ### Error Code: 400 (Bad Request).
 
-The client can specify the following attributes in order to successfully update a Member: 
+### The client can specify the following attributes in order to successfully update a Member: 
 ### id: A string identifying the Monitor.
 ### address: The IP address of the Monitor.
 ### type: The protocol used to query the members associated to the Pool being monitored by this element. Only ICMP available. 
 
-If the Pool identified by the pool_id already has a monitor associated with, then it cannot have another monitor associated with it.
+### If the Pool identified by the pool_id already has a monitor associated with, then it cannot have another monitor associated with it.
 
 ## Operation: Dissociate Monitor with a Pool.
 ### HTTP Verb: DELETE.
@@ -159,7 +159,7 @@ If the Pool identified by the pool_id already has a monitor associated with, the
 ### Success: Returns the created Member, showing its attributes in JSON format. 
 ### Error Code: 400 (Bad Request).
 
-The client can specify the following attributes in order to successfully create a Pool: 
+### The client can specify the following attributes in order to successfully create a Pool: 
 ### id: A string identifying the Member.
 ### address: The name of the Member.
 ### port: The switch port of this service.
@@ -172,13 +172,13 @@ The client can specify the following attributes in order to successfully create 
 ### Success: Returns the updated Member, showing its attributes in JSON format. 
 ### Error Code: 400 (Bad Request).
 
-The client can specify the following attributes in order to successfully update a Member: 
+### The client can specify the following attributes in order to successfully update a Member: 
 ### id: A string identifying the Member.
 ### address: The name of the Member.
 ### port: The switch port of this service.
 ### pool_id: The identifier of the Pool to be associated with this Member.  
 
-If the Pool identified by the pool_id does not exist, the member is not created and an error is sent to the client.
+### If the Pool identified by the pool_id does not exist, the member is not created and an error is sent to the client.
 
 ## Operation: Set Member Weight.
 ### HTTP Verb: POST or PUT.
@@ -230,7 +230,7 @@ If the Pool identified by the pool_id does not exist, the member is not created 
 ### Success: Returns the created Monitor, showing its attributes in JSON format. 
 ### Error Code: 400 (Bad Request).
 
-The client can specify the following attributes in order to successfully create a Monitor: 
+### The client can specify the following attributes in order to successfully create a Monitor: 
 ### id: A string identifying the Monitor.
 ### address: The IP address of the Monitor.
 ### type: The protocol used to query the mMmbers associated to the Pool being monitored by this element. Only ICMP available.
