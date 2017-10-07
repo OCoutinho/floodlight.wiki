@@ -1,3 +1,5 @@
+
+***
 ## VIPs
 ## Operation: Create VIP
 ### HTTP Verb: POST or PUT.
@@ -11,6 +13,8 @@
 ### protocol: The protocol for the pool associated with this VIP. Can be either TCP, UDP, ICMP or TLS.
 ### address: The VIP IP address to be publicly available to the clients.
 ### port: The port associated with the VIP. 
+
+***
 
 ## Operation: Update a VIP.
 ### HTTP Verb: POST or PUT.
@@ -28,12 +32,16 @@
 
 ### If these values are not specified, they will be filled with default values. However, if there is an error in the request, it will be responded with HTTP error message with code 400.
 
+***
+
 ## Operation: Delete a VIP.
 ### HTTP Verb: DELETE.
 ### URI: /quantum/v1.0/vips/"vip_id" 
 ### Parameter: vip_id - Identifier of the VIP.
 ### Success Code: 200 (Success)
 ### Error Code: 404 (Not Found).
+
+***
 
 ## Operation: Get a VIP.
 ### HTTP Verb: GET.
@@ -42,13 +50,15 @@
 ### Success: Returns the VIP requested, showing its attributes in JSON format. 
 ### Error Code: None.
 
+***
+
 ### Operation: Get list of VIPs.
 ### HTTP Verb: GET.
 ### URI: /quantum/v1.0/vips/ 
 ### Success: Returns a list containing all the created VIPs, showing their attributes in JSON format. 
 ### Error Code: None.
 
-
+***
 
 ## Pools
 ## Operation: Create Pool.
@@ -63,6 +73,8 @@
 ### protocol: The protocol for the pool associated with this VIP. Can be either TCP, UDP, ICMP or TLS.
 ### vip_id: The identifier of the VIP to be associated with this Pool.
 ### lbMethod: The algorithm to be used to distribute traffic between the servers. Can be either WRR, RR or Statistics. 
+
+***
 
 ## Operation: Update a Pool.
 ### HTTP Verb: POST or PUT.
@@ -80,12 +92,16 @@
 
 ### If these values are not specified, they will be filled with default values. However, if there is an error in the request, it will be responded with HTTP error message with code 400.
 
+***
+
 ## Operation: Delete a Pool.
 ### HTTP Verb: DELETE.
 ### URI: /quantum/v1.0/pools/"pool_id" 
 ### Parameter: pool_id - Identifier of the Pool.
 ### Success Code: 200 (Success)
 ### Error Code: 404 (Not Found).
+
+***
 
 ## Operation: Get a Pool.
 ### HTTP Verb: GET.
@@ -94,11 +110,15 @@
 ### Success: Returns the Pool requested, showing its attributes and members associated with it, in JSON format. 
 ### Error Code: None.
 
+***
+
 ## Operation: Get list of Pools.
 ### HTTP Verb: GET.
 ### URI: /quantum/v1.0/pools/ 
 ### Success: Returns a list containing all the created Pools, showing their attributes in JSON format. 
 ### Error Code: None.
+
+***
 
 ## Operation: List Members by Pool.
 ### HTTP Verb: GET.
@@ -106,6 +126,8 @@
 ### Parameter: pool_id - Identifier of the Pool.
 ### Success: Returns a list containing all the Members ordered by Pools, showing their attributes in JSON format. 
 ### Error Code: None.
+
+***
 
 ## Operation: Associate Monitor with a Pool.
 ### HTTP Verb: POST or PUT.
@@ -121,12 +143,16 @@
 
 ### If the Pool identified by the pool_id already has a monitor associated with, then it cannot have another monitor associated with it.
 
+***
+
 ## Operation: Dissociate Monitor with a Pool.
 ### HTTP Verb: DELETE.
 ### URI: /quantum/v1.0/pools/"pool_id"/health\_monitors/"monitor_id"
 ### Parameters: pool_id - Identifier of the Pool, monitor_id - Identifier of the Monitor.
 ### Success code: 200 (Success)
 ### Error Code: 404 (Not Found).
+
+***
 
 ## Operation: List Pools with Monitors.
 ### HTTP Verb: GET.
@@ -135,12 +161,16 @@
 ### Success: Returns a list with the Pools that are associated with a Monitor.
 ### Error Code: None.
 
+***
+
 ## Operation: List Pool Statistics.
 ### HTTP Verb: GET.
 ### URI: /quantum/v1.0/pools/"pool_id"/stats
 ### Parameters: pool_id - Identifier of the Pool.
 ### Success: Returns a list containing the transmitted and received bytes and the active flows, by the Pool identified by pool_id.
 ### Error Code: None.
+
+***
 
 ## Operation: Prioritize a Member of a Pool.
 ### HTTP Verb: POST or PUT.
@@ -149,6 +179,8 @@
 ### Success Code: 200 (Success)
 ### Error Code: 404 (Not Found).
 ### Description: Select a pool and a member, increase weight of a member from that pool, and adjust other members weight, in order to have a biased towards this member, increasing its chances to be selected by the WRR algorithm.
+
+***
 
 ## Members
 ## Operation: Create Member.
@@ -162,6 +194,8 @@
 ### address: The name of the Member.
 ### port: The switch port of this service.
 ### pool_id: The identifier of the Pool to be associated with this Member. 
+
+***
 
 ## Operation:  Update a Member.
 ### HTTP Verb: POST or PUT.
@@ -178,12 +212,16 @@
 
 ### If the Pool identified by the pool_id does not exist, the member is not created and an error is sent to the client.
 
+***
+
 ## Operation: Set Member Weight.
 ### HTTP Verb: POST or PUT.
 ### URI: /quantum/v1.0/members/"member_id"/"weight_value" 
 ### Parameter: member_id - Identifier of the Member, weight_value - Integer value between 1 and 10.
 ### Success Code: 200 (Success)
 ### Error Code: 404 (Not Found)
+
+***
 
 ## Operation: Delete a Member.
 ### HTTP Verb: DELETE.
@@ -192,6 +230,8 @@
 ### Success Code: 200 (Success)
 ### Error Code: 404 (Not Found).
 
+***
+
 ## Operation: Get a Member.
 ### HTTP Verb: GET.
 ### URI: /quantum/v1.0/members/"member_id" 
@@ -199,12 +239,15 @@
 ### Success: Returns the Member requested, showing its attributes, in JSON format. 
 ### Error Code: None.
 
+***
+
 ## Operation: Get list of Members.
 ### HTTP Verb: GET.
 ### URI: /quantum/v1.0/members/ 
 ### Success: Returns a list containing all the created Members, showing their attributes, in JSON format. 
 ### Error Code: None.
 
+***
 
 ## Monitors
 ## Operation: Enable/Disable Monitors.
@@ -212,7 +255,9 @@
 ### URI: /quantum/v1.0/health_monitors/"status"
 ### Parameter: status - "Enable" or "Disable", according to the intentions of the user.
 ### Success: 200 (Success)
-### Error Code: 403 (Forbidden). If it is not possible to cancel the monitoring, then an error is sent to the client. % !!
+### Error Code: 403 (Forbidden). If it is not possible to cancel the monitoring, then an error is sent to the client.
+
+***
 
 ## Operation: Change Period of Monitors.
 ### HTTP Verb: POST or PUT.
@@ -221,6 +266,7 @@
 ### Success: 200 (Success)
 ### Error Code: 400 (Bad Request). If the parameter "period" is badly formatted. 
 
+***
 
 ## Operation: Create Monitor.
 ### HTTP Verb: POST or PUT.
@@ -233,12 +279,16 @@
 ### address: The IP address of the Monitor.
 ### type: The protocol used to query the mMmbers associated to the Pool being monitored by this element. Only ICMP available.
 
+***
+
 ## Operation: Delete a Monitor.
 ### HTTP Verb: DELETE.
 ### URI: /quantum/v1.0/health_monitors/"monitor_id" 
 ### Parameter: monitor_id - Identifier of the Monitor.
 ### Success Code: 200 (Success)
 ### Error Code: 404 (Not Found).
+
+***
 
 ## Operation: Get a Monitor.
 ### HTTP Verb: GET.
@@ -247,8 +297,11 @@
 ### Success: Returns the Monitor requested, showing its attributes, in JSON format. 
 ### Error Code: None.
 
+***
+
 ## Operation: Get list of Monitors.
 ### HTTP Verb: GET.
 ### URI: /quantum/v1.0/health_monitors/ 
 ### Success: Returns a list containing all the created Monitors, showing their attributes, in JSON format. 
 ### Error Code: None.
+***
