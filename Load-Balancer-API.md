@@ -1,6 +1,6 @@
 # Floodlight LB API 
 
-##**** VIPs
+## **** VIPs
 ## Operation: Create VIP
 ### HTTP Verb: POST or PUT.
 ### URI: /quantum/v1.0/vips/ 
