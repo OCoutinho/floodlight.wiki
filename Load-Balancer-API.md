@@ -1,4 +1,4 @@
-## Summary of the API Operations can be found [here](https://imgur.com/a/DnT5D).
+## Summary of the API operations can be found [here](https://imgur.com/a/DnT5D).
 
 ***
 ## VIPs
