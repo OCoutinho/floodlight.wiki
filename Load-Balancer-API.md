@@ -256,7 +256,7 @@
 ### URI: /quantum/v1.0/health_monitors/"status"
 ### Parameter: status - "Enable" or "Disable", according to the intentions of the user.
 ### Success: 200 (Success)
-### Error Code: 403 (Forbidden). If it is not possible to cancel the monitoring, then an error is sent to the client.
+### Error Code: 409 (Conflict). If it is not possible to cancel or start monitoring, then an error is sent to the client.
 
 ***
 
