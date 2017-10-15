@@ -47,17 +47,3 @@ NBI CORRECTNESS:
   stop one of the links of the hosts under a pool;
   Print PoolMembersId to see that inactive member is not considered;
   see that the algorithm to pick members ignores it even tho it is supposed to be picked (STATISTICS POOL!). 
-
-LB PERFORMANCE:
-- Performance vs another LB??
-- Floodlight benchmark? before and after LB;
-- 
-## STATISTICS MESSAGES Throughput:
-- OFPMP_FLOW: REQUEST=124; REPLY= 164 Bytes.
-  This multiplies by the number of Switches in the network.
-- OF_MULTIPART_PORT_STATS: REQUEST=92, multiplied by the number of switches in the network.
-  REPLY= Depends on the number of ports connected to the switch: 1=196; 2=308; 3=420; 4=532; 5=644; 6=756; 7=868; Bytes
-- OF_MULTIPART_PORT_DESC: REQUEST= 84, multiplied by the number of switches in the network.
-  REPLY= Depends on the number of ports connected to the switch: 1=148; 2=212; 3=276; 4=340; 5=404; 6=468; 7=532; Bytes
-- FAZER FUNÇÕES PARA CADA MENSAGEM!
-- Especular OF1.4 que é = OF1.5, e OF1.4 aprox. = OF1.3 :)
