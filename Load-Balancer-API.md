@@ -278,7 +278,7 @@
 ### The client can specify the following attributes in order to successfully create a Monitor: 
 * id: A string identifying the Monitor.
 * address: The IP address of the Monitor.
-* type: The protocol used to query the mMmbers associated to the Pool being monitored by this element. Only ICMP available.
+* type: The protocol used to query the members associated to the Pool being monitored by this element. Only ICMP available.
 
 ***
 
