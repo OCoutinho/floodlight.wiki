@@ -5,7 +5,7 @@
 This API is used to manage the load balancer in the Floodlight controller. The operations here described are available in this repository and are pending approval to be integrated in the official Floodlight git repository.  
 ***
 ## Overview
-The operations are organised by the entity that will be accessed. To further comprehend the API, a user should be familiar with the load balancing principles.  
+The operations are organised by the entity that will be accessed. To further comprehend the API, a user should be familiar with the load balancing principles. Most operations do not require any headers. 
 
 In order to send HTTPS requests to the API, a user needs to be whitelisted in the Floodlight controller. For more information regarding this operation, follow the Floodlight Documentation [here](https://floodlight.atlassian.net/wiki/spaces/floodlightcontroller/pages/5636115/OpenFlow+and+REST+API+Security+Configuration).
 ***
@@ -31,6 +31,14 @@ When an error occurs with the Floodlight controller, then error codes 5XX may be
 * address: The VIP IP address to be publicly available to the clients.
 * port: The port associated with the VIP. 
 
+### Example Response:
+`{
+    "name": "vip1",
+    "id": "1",
+    "address": "10.0.0.100",
+    "protocol": "56",
+    "port": "23"
+}`
 ***
 
 ## Operation: Update a VIP.
@@ -47,6 +55,16 @@ When an error occurs with the Floodlight controller, then error codes 5XX may be
 * address: The VIP IP address to be publicly available to the clients.
 * port: The port associated with the VIP.
 
+### Example Response:
+`{
+    "name": "vip1",
+    "id": "1",
+    "address": "10.0.0.110",
+    "protocol": "56",
+    "port": "22"
+}`
+***
+
 ### If these values are not specified, they will be filled with default values. However, if there is an error in the request, it will be responded with HTTP error message with code 400.
 
 ***
@@ -58,6 +76,46 @@ When an error occurs with the Floodlight controller, then error codes 5XX may be
 * Success Code: 200 (Success)
 * Error Code: 404 (Not Found).
 
+### Example Response:
+`{
+    "code": 200,
+    "description": "The request has succeeded",
+    "reasonPhrase": "OK",
+    "throwable": {
+        "cause": null,
+        "stackTrace": ABRV...,
+        "status": {
+            "code": 200,
+            "description": "The request has succeeded",
+            "reasonPhrase": "OK",
+            "throwable": null,
+            "uri": "http://www.w3.org/Protocols/rfc2616/rfc2616-sec10.html#sec10.2.1",
+            "globalError": false,
+            "redirection": false,
+            "recoverableError": false,
+            "success": true,
+            "informational": false,
+            "serverError": false,
+            "connectorError": false,
+            "clientError": false,
+            "error": false
+        },
+        "message": "OK",
+        "localizedMessage": "OK",
+        "suppressed": []
+    },
+    "uri": "http://www.w3.org/Protocols/rfc2616/rfc2616-sec10.html#sec10.2.1",
+    "globalError": false,
+    "redirection": false,
+    "recoverableError": false,
+    "success": true,
+    "informational": false,
+    "serverError": false,
+    "connectorError": false,
+    "clientError": false,
+    "error": false
+}`
+
 ***
 
 ## Operation: Get a VIP.
@@ -67,6 +125,17 @@ When an error occurs with the Floodlight controller, then error codes 5XX may be
 * Success: Returns the VIP requested, showing its attributes in JSON format. 
 * Error Code: None.
 
+### Example Response:
+`{[
+    {
+        "name": "vip2",
+        "id": "2",
+        "address": "10.0.0.150",
+        "protocol": "6",
+        "port": "100"
+    }
+]`
+
 ***
 
 ## Operation: Get list of VIPs.
@@ -74,6 +143,11 @@ When an error occurs with the Floodlight controller, then error codes 5XX may be
 * URI: /quantum/v1.0/vips/ 
 * Success: Returns a list containing all the created VIPs, showing their attributes in JSON format. 
 * Error Code: None.
+
+### Example Response:
+`{
+    "status": "ok"
+}`
 
 ***
 
@@ -89,7 +163,15 @@ When an error occurs with the Floodlight controller, then error codes 5XX may be
 * name: The name of the Pool.
 * protocol: The protocol for the pool associated with this VIP. Can be either TCP, UDP, ICMP or TLS.
 * vip_id: The identifier of the VIP to be associated with this Pool.
-* lbMethod: The algorithm to be used to distribute traffic between the servers. Can be either WRR, RR or Statistics. 
+* lbMethod: The algorithm to be used to distribute traffic between the servers. Can be either WRR, RR or Statistics.
+
+### Example Response:
+`{
+    "id": "1",
+    "name": pool1,
+    "vipId": 1,
+    "lbMethod": "0"
+}` 
 
 ***
 
@@ -107,6 +189,14 @@ When an error occurs with the Floodlight controller, then error codes 5XX may be
 * vip\_id: The identifier of the VIP to be associated with this Pool.
 * lbMethod: The algorithm to be used to distribute traffic between the servers. Can be either WRR, RR or Statistics. 
 
+### Example Response:
+`{
+    "id": "1",
+    "name": pool1,
+    "vipId": 2,
+    "lbMethod": "1"
+}`
+
 ### If these values are not specified, they will be filled with default values. However, if there is an error in the request, it will be responded with HTTP error message with code 400.
 
 ***
@@ -118,6 +208,47 @@ When an error occurs with the Floodlight controller, then error codes 5XX may be
 * Success Code: 200 (Success)
 * Error Code: 404 (Not Found).
 
+### Example Response:
+`{
+    "code": 200,
+    "description": "The request has succeeded",
+    "reasonPhrase": "OK",
+    "throwable": {
+        "cause": null,
+        "stackTrace": ABR...,
+         "status": {
+            "code": 200,
+            "description": "The request has succeeded",
+            "reasonPhrase": "OK",
+            "throwable": null,
+            "uri": "http://www.w3.org/Protocols/rfc2616/rfc2616-sec10.html#sec10.2.1",
+            "globalError": false,
+            "redirection": false,
+            "recoverableError": false,
+            "success": true,
+            "informational": false,
+            "serverError": false,
+            "connectorError": false,
+            "clientError": false,
+            "error": false
+        },
+        "message": "OK",
+        "localizedMessage": "OK",
+        "suppressed": []
+    },
+    "uri": "http://www.w3.org/Protocols/rfc2616/rfc2616-sec10.html#sec10.2.1",
+    "globalError": false,
+    "redirection": false,
+    "recoverableError": false,
+    "success": true,
+    "informational": false,
+    "serverError": false,
+    "connectorError": false,
+    "clientError": false,
+    "error": false
+}
+`
+
 ***
 
 ## Operation: Get a Pool.
@@ -127,6 +258,17 @@ When an error occurs with the Floodlight controller, then error codes 5XX may be
 * Success: Returns the Pool requested, showing its attributes and members associated with it, in JSON format. 
 * Error Code: None.
 
+### Example Response:
+`[
+    {
+        "id": "2",
+        "name": "pool2",
+        "vipId": "2",
+        "lbMethod": "3",
+        "poolMembers": "4"
+    }
+]`
+
 ***
 
 ## Operation: Get list of Pools.
@@ -134,6 +276,24 @@ When an error occurs with the Floodlight controller, then error codes 5XX may be
 * URI: /quantum/v1.0/pools/ 
 * Success: Returns a list containing all the created Pools, showing their attributes in JSON format. 
 * Error Code: None.
+
+### Example Response:
+`[
+    {
+        "id": "2",
+        "name": "pool2",
+        "vipId": "2",
+        "lbMethod": "3",
+        "poolMembers": "4"
+    },
+    {
+        "id": "3",
+        "name": "pool3",
+        "vipId": "3",
+        "lbMethod": "0",
+        "poolMembers": "6"
+    }
+]`
 
 ***
 
@@ -143,6 +303,28 @@ When an error occurs with the Floodlight controller, then error codes 5XX may be
 * Parameter: pool_id - Identifier of the Pool.
 * Success: Returns a list containing all the Members ordered by Pools, showing their attributes in JSON format. 
 * Error Code: None.
+
+### Example Response:
+`[
+    {
+        "id": "3",
+        "address": "10.0.0.7",
+        "port": "100",
+        "poolId": "2",
+        "vipId": "2",
+        "weight": "1",
+        "status": "0"
+    },
+    {
+        "id": "4",
+        "address": "10.0.0.4",
+        "port": "100",
+        "poolId": "2",
+        "vipId": "2",
+        "weight": "1",
+        "status": "0"
+    }
+]`
 
 ***
 
@@ -156,7 +338,18 @@ When an error occurs with the Floodlight controller, then error codes 5XX may be
 ### The client can specify the following attributes in order to successfully update a Member: 
 * id: A string identifying the Monitor.
 * address: The IP address of the Monitor.
-* type: The protocol used to query the members associated to the Pool being monitored by this element. Only ICMP available. 
+* type: The protocol used to query the members associated to the Pool being monitored by this element. Only ICMP available.
+
+### Example Response:
+`[
+    {
+        "id": "2",
+        "address": "10.0.0.20",
+        "name": "monitor2",
+        "type": "1",
+        "poolId": "3"
+    }
+]` 
 
 ### If the Pool identified by the pool_id already has a monitor associated with, then it cannot have another monitor associated with it.
 
@@ -169,6 +362,11 @@ When an error occurs with the Floodlight controller, then error codes 5XX may be
 * Success code: 200 (Success)
 * Error Code: 404 (Not Found).
 
+### Example Response:
+`{
+    "status": "ok"
+}`
+
 ***
 
 ## Operation: List Pools with Monitors.
@@ -177,6 +375,24 @@ When an error occurs with the Floodlight controller, then error codes 5XX may be
 * Parameters: pool_id - Identifier of the Pool.
 * Success: Returns a list with the Pools that are associated with a Monitor.
 * Error Code: None.
+
+### Example Response:
+`[
+    {
+        "id": "1",
+        "name": "pool1",
+        "vipId": "1",
+        "lbMethod": "3",
+        "poolMembers": "3"
+    },
+    {
+        "id": "3",
+        "name": "pool3",
+        "vipId": "3",
+        "lbMethod": "0",
+        "poolMembers": "6"
+    }
+]`
 
 ***
 
@@ -187,6 +403,12 @@ When an error occurs with the Floodlight controller, then error codes 5XX may be
 * Success: Returns a list containing the transmitted and received bytes and the active flows, by the Pool identified by pool_id.
 * Error Code: None.
 
+### Example Response:
+`{
+    "Bytes In": "11212",
+    "Bytes Out": "21738",
+    "Active Flows": "64"
+}`
 ***
 
 ## Operation: Prioritize a Member of a Pool.
@@ -197,6 +419,45 @@ When an error occurs with the Floodlight controller, then error codes 5XX may be
 * Error Code: 404 (Not Found).
 * Description: Select a pool and a member, increase weight of a member from that pool, and adjust other members weight, in order to have a biased towards this member, increasing its chances to be selected by the WRR algorithm.
 
+### Example Response:
+`[
+    {
+        "id": "1",
+        "address": "10.0.0.3",
+        "port": "8",
+        "poolId": "1",
+        "vipId": "1",
+        "weight": "1",
+        "status": "0"
+    },
+    {
+        "id": "8",
+        "address": "10.0.0.6",
+        "port": "8",
+        "poolId": "1",
+        "vipId": "1",
+        "weight": "1",
+        "status": "0"
+    },
+    {
+        "id": "2",
+        "address": "10.0.0.4",
+        "port": "8",
+        "poolId": "1",
+        "vipId": "1",
+        "weight": "1",
+        "status": "0"
+    },
+    {
+        "id": "7",
+        "address": "10.0.0.5",
+        "port": "8",
+        "poolId": "1",
+        "vipId": "1",
+        "weight": "1",
+        "status": "0"
+    }
+]`
 ***
 
 ## Members
@@ -212,6 +473,16 @@ When an error occurs with the Floodlight controller, then error codes 5XX may be
 * port: The switch port of this service.
 * pool_id: The identifier of the Pool to be associated with this Member. 
 
+### Example Response:
+`{
+    "id": "7",
+    "address": "10.0.0.5",
+    "port": "8",
+    "poolId": "1",
+    "vipId": null,
+    "weight": "1",
+    "status": "0"
+}`
 ***
 
 ## Operation:  Update a Member.
@@ -227,6 +498,17 @@ When an error occurs with the Floodlight controller, then error codes 5XX may be
 * port: The switch port of this service.
 * pool_id: The identifier of the Pool to be associated with this Member.  
 
+### Example Response:
+`{
+    "id": "7",
+    "address": "10.0.0.5",
+    "port": "22",
+    "poolId": "1",
+    "vipId": null,
+    "weight": "6",
+    "status": "0"
+}`
+
 ### If the Pool identified by the pool_id does not exist, the member is not created and an error is sent to the client.
 
 ***
@@ -236,8 +518,12 @@ When an error occurs with the Floodlight controller, then error codes 5XX may be
 * URI: /quantum/v1.0/members/"member_id"/"weight_value" 
 * Parameter: member_id - Identifier of the Member, weight_value - Integer value between 1 and 10.
 * Success Code: 200 (Success)
-* Error Code: 404 (Not Found)
+* Error Code: 404 (Not Found), 415 (Unsupported Media Type)
 
+### Example Response:
+`{
+    "status": "ok"
+}`
 ***
 
 ## Operation: Delete a Member.
@@ -246,6 +532,47 @@ When an error occurs with the Floodlight controller, then error codes 5XX may be
 * Parameter: member_id - Identifier of the Member.
 * Success Code: 200 (Success)
 * Error Code: 404 (Not Found).
+
+
+### Example Response:
+`{
+    "code": 200,
+    "description": "The request has succeeded",
+    "reasonPhrase": "OK",
+    "throwable": {
+        "cause": null,
+        "stackTrace": ABRV..,
+        "status": {
+            "code": 200,
+            "description": "The request has succeeded",
+            "reasonPhrase": "OK",
+            "throwable": null,
+            "uri": "http://www.w3.org/Protocols/rfc2616/rfc2616-sec10.html#sec10.2.1",
+            "globalError": false,
+            "redirection": false,
+            "recoverableError": false,
+            "success": true,
+            "informational": false,
+            "serverError": false,
+            "connectorError": false,
+            "clientError": false,
+            "error": false
+        },
+        "message": "OK",
+        "localizedMessage": "OK",
+        "suppressed": []
+    },
+    "uri": "http://www.w3.org/Protocols/rfc2616/rfc2616-sec10.html#sec10.2.1",
+    "globalError": false,
+    "redirection": false,
+    "recoverableError": false,
+    "success": true,
+    "informational": false,
+    "serverError": false,
+    "connectorError": false,
+    "clientError": false,
+    "error": false
+}`
 
 ***
 
@@ -256,6 +583,19 @@ When an error occurs with the Floodlight controller, then error codes 5XX may be
 * Success: Returns the Member requested, showing its attributes, in JSON format. 
 * Error Code: None.
 
+
+### Example Response:
+`[
+    {
+        "id": "3",
+        "address": "10.0.0.7",
+        "port": "100",
+        "poolId": "2",
+        "vipId": "2",
+        "weight": "1",
+        "status": "0"
+    }
+]`
 ***
 
 ## Operation: Get list of Members.
@@ -264,6 +604,82 @@ When an error occurs with the Floodlight controller, then error codes 5XX may be
 * Success: Returns a list containing all the created Members, showing their attributes, in JSON format. 
 * Error Code: None.
 
+
+### Example Response:
+`[
+    {
+        "id": "1",
+        "address": "10.0.0.3",
+        "port": "8",
+        "poolId": "1",
+        "vipId": "1",
+        "weight": "1",
+        "status": "0"
+    },
+    {
+        "id": "2",
+        "address": "10.0.0.4",
+        "port": "8",
+        "poolId": "1",
+        "vipId": "1",
+        "weight": "1",
+        "status": "0"
+    },
+    {
+        "id": "3",
+        "address": "10.0.0.7",
+        "port": "100",
+        "poolId": "2",
+        "vipId": "2",
+        "weight": "1",
+        "status": "0"
+    },
+    {
+        "id": "4",
+        "address": "10.0.0.4",
+        "port": "100",
+        "poolId": "2",
+        "vipId": "2",
+        "weight": "1",
+        "status": "0"
+    },
+    {
+        "id": "5",
+        "address": "10.0.0.8",
+        "port": "200",
+        "poolId": "3",
+        "vipId": "3",
+        "weight": "1",
+        "status": "0"
+    },
+    {
+        "id": "6",
+        "address": "10.0.0.4",
+        "port": "200",
+        "poolId": "3",
+        "vipId": "3",
+        "weight": "1",
+        "status": "0"
+    },
+    {
+        "id": "7",
+        "address": "10.0.0.5",
+        "port": "8",
+        "poolId": "1",
+        "vipId": "1",
+        "weight": "1",
+        "status": "0"
+    },
+    {
+        "id": "8",
+        "address": "10.0.0.6",
+        "port": "8",
+        "poolId": "1",
+        "vipId": "1",
+        "weight": "1",
+        "status": "0"
+    }
+]`
 ***
 
 ## Monitors
@@ -274,6 +690,15 @@ When an error occurs with the Floodlight controller, then error codes 5XX may be
 * Success: 200 (Success)
 * Error Code: 409 (Conflict). If it is not possible to cancel or start monitoring, then an error is sent to the client.
 
+### Example Response:
+`{
+    "name": "vip1",
+    "id": "1",
+    "address": "10.0.0.110",
+    "protocol": "56",
+    "port": "22"
+}`
+
 ***
 
 ## Operation: Change Period of Monitors.
@@ -283,6 +708,14 @@ When an error occurs with the Floodlight controller, then error codes 5XX may be
 * Success: 200 (Success)
 * Error Code: 400 (Bad Request). If the parameter "period" is badly formatted. 
 
+### Example Response:
+`{
+    "name": "vip1",
+    "id": "1",
+    "address": "10.0.0.110",
+    "protocol": "56",
+    "port": "22"
+}`
 ***
 
 ## Operation: Create Monitor.
@@ -296,6 +729,14 @@ When an error occurs with the Floodlight controller, then error codes 5XX may be
 * address: The IP address of the Monitor.
 * type: The protocol used to query the members associated to the Pool being monitored by this element. Only ICMP available.
 
+### Example Response:
+`{
+    "name": "vip1",
+    "id": "1",
+    "address": "10.0.0.110",
+    "protocol": "56",
+    "port": "22"
+}`
 ***
 
 ## Operation: Delete a Monitor.
@@ -305,6 +746,14 @@ When an error occurs with the Floodlight controller, then error codes 5XX may be
 * Success Code: 200 (Success)
 * Error Code: 404 (Not Found).
 
+### Example Response:
+`{
+    "name": "vip1",
+    "id": "1",
+    "address": "10.0.0.110",
+    "protocol": "56",
+    "port": "22"
+}`
 ***
 
 ## Operation: Get a Monitor.
@@ -314,6 +763,14 @@ When an error occurs with the Floodlight controller, then error codes 5XX may be
 * Success: Returns the Monitor requested, showing its attributes, in JSON format. 
 * Error Code: None.
 
+### Example Response:
+`{
+    "name": "vip1",
+    "id": "1",
+    "address": "10.0.0.110",
+    "protocol": "56",
+    "port": "22"
+}`
 ***
 
 ## Operation: Get list of Monitors.
@@ -321,4 +778,14 @@ When an error occurs with the Floodlight controller, then error codes 5XX may be
 * URI: /quantum/v1.0/health_monitors/ 
 * Success: Returns a list containing all the created Monitors, showing their attributes, in JSON format. 
 * Error Code: None.
+
+### Example Response:
+`{
+    "name": "vip1",
+    "id": "1",
+    "address": "10.0.0.110",
+    "protocol": "56",
+    "port": "22"
+}`
+
 ***
