@@ -13,7 +13,7 @@ In order to send HTTPS requests to the API, a user needs to be whitelisted in th
 It is not necessary to authenticate with the API. 
 ***
 ## Error Codes
-The error codes sent by this API are the following: 400 (Bad Request) , 404 (Not Found) and 409 (Conflict).
+The error codes sent by this API are the following: 400 (Bad Request) , 404 (Not Found), 415 (Unsupported Media Type) and 409 (Conflict).
 When an error occurs with the Floodlight controller, then error codes 5XX may be sent to the client.
 
 ***
