@@ -692,11 +692,7 @@ When an error occurs with the Floodlight controller, then error codes 5XX may be
 
 ### Example Response:
 `{
-    "name": "vip1",
-    "id": "1",
-    "address": "10.0.0.110",
-    "protocol": "56",
-    "port": "22"
+    "health monitors": "enabled"
 }`
 
 ***
@@ -710,11 +706,7 @@ When an error occurs with the Floodlight controller, then error codes 5XX may be
 
 ### Example Response:
 `{
-    "name": "vip1",
-    "id": "1",
-    "address": "10.0.0.110",
-    "protocol": "56",
-    "port": "22"
+    "status": "Monitors period changed to 13"
 }`
 ***
 
@@ -731,11 +723,11 @@ When an error occurs with the Floodlight controller, then error codes 5XX may be
 
 ### Example Response:
 `{
-    "name": "vip1",
     "id": "1",
-    "address": "10.0.0.110",
-    "protocol": "56",
-    "port": "22"
+    "address": "10.0.0.10",
+    "name": "monitor1",
+    "type": "1",
+    "poolId": null
 }`
 ***
 
@@ -748,11 +740,42 @@ When an error occurs with the Floodlight controller, then error codes 5XX may be
 
 ### Example Response:
 `{
-    "name": "vip1",
-    "id": "1",
-    "address": "10.0.0.110",
-    "protocol": "56",
-    "port": "22"
+    "code": 200,
+    "description": "The request has succeeded",
+    "reasonPhrase": "OK",
+    "throwable": {
+        "cause": null,
+        "stackTrace": ABRV...,
+        "status": {
+            "code": 200,
+            "description": "The request has succeeded",
+            "reasonPhrase": "OK",
+            "throwable": null,
+            "uri": "http://www.w3.org/Protocols/rfc2616/rfc2616-sec10.html#sec10.2.1",
+            "globalError": false,
+            "redirection": false,
+            "recoverableError": false,
+            "informational": false,
+            "success": true,
+            "serverError": false,
+            "connectorError": false,
+            "clientError": false,
+            "error": false
+        },
+        "message": "OK",
+        "localizedMessage": "OK",
+        "suppressed": []
+    },
+    "uri": "http://www.w3.org/Protocols/rfc2616/rfc2616-sec10.html#sec10.2.1",
+    "globalError": false,
+    "redirection": false,
+    "recoverableError": false,
+    "informational": false,
+    "success": true,
+    "serverError": false,
+    "connectorError": false,
+    "clientError": false,
+    "error": false
 }`
 ***
 
@@ -764,13 +787,15 @@ When an error occurs with the Floodlight controller, then error codes 5XX may be
 * Error Code: None.
 
 ### Example Response:
-`{
-    "name": "vip1",
-    "id": "1",
-    "address": "10.0.0.110",
-    "protocol": "56",
-    "port": "22"
-}`
+`[
+    {
+        "id": "1",
+        "address": "10.0.0.10",
+        "name": "monitor1",
+        "type": "1",
+        "poolId": 1
+    }
+]`
 ***
 
 ## Operation: Get list of Monitors.
@@ -780,12 +805,35 @@ When an error occurs with the Floodlight controller, then error codes 5XX may be
 * Error Code: None.
 
 ### Example Response:
-`{
-    "name": "vip1",
-    "id": "1",
-    "address": "10.0.0.110",
-    "protocol": "56",
-    "port": "22"
-}`
+`[
+    {
+        "id": "1",
+        "address": "10.0.0.10",
+        "name": "monitor1",
+        "type": "1",
+        "poolId": null
+    },
+    {
+        "id": "2",
+        "address": "10.0.0.20",
+        "name": "monitor2",
+        "type": "1",
+        "poolId": "1"
+    },
+    {
+        "id": "3",
+        "address": "10.0.0.30",
+        "name": "monitor3",
+        "type": "1",
+        "poolId": "2"
+    },
+    {
+        "id": "4",
+        "address": "10.0.0.40",
+        "name": "monitor4",
+        "type": "1",
+        "poolId": "3"
+    }
+]`
 
 ***
