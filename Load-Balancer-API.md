@@ -31,6 +31,9 @@ When an error occurs with the Floodlight controller, then error codes 5XX may be
 * address: The VIP IP address to be publicly available to the clients.
 * port: The port associated with the VIP. 
 
+### Example Request:
+`curl -X POST -d '{"id":"1","name":"vip1","protocol":"tls","address":"10.0.0.100","port":"8"}' http://localhost:8080/quantum/v1.0/vips/`
+
 ### Example Response:
 `{
     "name": "vip1",
