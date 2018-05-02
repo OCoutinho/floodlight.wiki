@@ -180,7 +180,7 @@ When an error occurs with the Floodlight controller, then error codes 5XX may be
 * name: The name of the Pool.
 * protocol: The protocol for the pool associated with this VIP. Can be either TCP, UDP, ICMP or TLS.
 * vip_id: The identifier of the VIP to be associated with this Pool.
-* lbMethod: The algorithm to be used to distribute traffic between the servers. Can be either WRR, RR or Statistics.
+* lb_method: The algorithm to be used to distribute traffic between the servers. Can be either WRR, RR or Statistics.
 
 ### Example Request:
 `curl -X POST -d '{"id":"1","name":"pool1","protocol":"icmp","lb_method":"RR","vip_id":"1"}' http://localhost:8080/quantum/v1.0/pools/`
@@ -207,7 +207,7 @@ When an error occurs with the Floodlight controller, then error codes 5XX may be
 * name: The name of the Pool.
 * protocol: The protocol for the pool associated with this VIP. Can be either TCP, UDP, ICMP or TLS.
 * vip\_id: The identifier of the VIP to be associated with this Pool.
-* lbMethod: The algorithm to be used to distribute traffic between the servers. Can be either WRR, RR or Statistics. 
+* lb_method: The algorithm to be used to distribute traffic between the servers. Can be either WRR, RR or Statistics. 
 
 ### Example Request:
 `curl -X POST -d '{"id":"1","name":"pool1","protocol":"icmp","lb_method":"Statistics","vip_id":"2"}' http://localhost:8080/quantum/v1.0/pools/`
