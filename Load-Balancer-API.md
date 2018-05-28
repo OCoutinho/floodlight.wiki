@@ -765,6 +765,23 @@ When an error occurs with the Floodlight controller, then error codes 5XX may be
 }`
 
 ***
+## Operation: Get Period of Monitors.
+* HTTP Verb: **GET**.
+* URI: /quantum/v1.0/health_monitors/monitors/period/
+* Success: 200 (Success)
+* Error Code: 400 (Bad Request). If the parameter "period" is badly formatted. 
+
+### Example Request:
+`curl -X GET http://localhost:8080/quantum/v1.0/health_monitors/monitors/period/`
+
+### Example Response:
+`{
+    "status": "Monitors' period is 10 seconds"
+}`
+***
+
+
+***
 
 ## Operation: Change Period of Monitors.
 * HTTP Verb: **POST** or **PUT**.
