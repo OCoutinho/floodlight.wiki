@@ -949,6 +949,6 @@ When an error occurs with the Floodlight controller, then error codes 5XX may be
 `curl -X POST http://localhost:8080/quantum/v1.0/clear/`
 
 ### Example Response:
-`{"Load Balancer instances ":"{\"status\" : \"All Vips, Pools, Members and Monitors have been deleted \"}`
+`{"status" : "All Vips, Pools, Members and Monitors have been deleted "}`
 
 ***
