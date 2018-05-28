@@ -78,13 +78,13 @@ When an error occurs with the Floodlight controller, then error codes 5XX may be
 
 ## Operation: Delete a VIP.
 * HTTP Verb: **DELETE**.
-* URI: /quantum/v1.0/vips/"vip_id" 
+* URI: /quantum/v1.0/vips/"vip_id"/ 
 * Parameter: vip_id - Identifier of the VIP.
 * Success Code: 200 (Success)
 * Error Code: 404 (Not Found).
 
 ### Example Request:
-`curl -X DELETE http://localhost:8080/quantum/v1.0/vips/1`
+`curl -X DELETE http://localhost:8080/quantum/v1.0/vips/1/`
 
 
 ### Example Response:
@@ -131,13 +131,13 @@ When an error occurs with the Floodlight controller, then error codes 5XX may be
 
 ## Operation: Get a VIP.
 * HTTP Verb: **GET**.
-* URI: /quantum/v1.0/vips/"vip_id" 
+* URI: /quantum/v1.0/vips/"vip_id"/ 
 * Parameter: vip_id - Identifier of the VIP.
 * Success: Returns the VIP requested, showing its attributes in JSON format. 
 * Error Code: None.
 
 ### Example Request:
-`curl -X GET http://localhost:8080/quantum/v1.0/vips/2`
+`curl -X GET http://localhost:8080/quantum/v1.0/vips/2/`
 
 ### Example Response:
 `{[
@@ -226,13 +226,13 @@ When an error occurs with the Floodlight controller, then error codes 5XX may be
 
 ## Operation: Delete a Pool.
 * HTTP Verb: **DELETE**.
-* URI: /quantum/v1.0/pools/"pool_id" 
+* URI: /quantum/v1.0/pools/"pool_id"/ 
 * Parameter: pool_id - Identifier of the Pool.
 * Success Code: 200 (Success)
 * Error Code: 404 (Not Found).
 
 ### Example Request:
-`curl -X DELETE http://localhost:8080/quantum/v1.0/pools/1`
+`curl -X DELETE http://localhost:8080/quantum/v1.0/pools/1/`
 
 ### Example Response:
 `{
@@ -279,13 +279,13 @@ When an error occurs with the Floodlight controller, then error codes 5XX may be
 
 ## Operation: Get a Pool.
 * HTTP Verb: **GET**.
-* URI: /quantum/v1.0/pools/"pool_id" 
+* URI: /quantum/v1.0/pools/"pool_id"/ 
 * Parameter: pool_id - Identifier of the Pool.
 * Success: Returns the Pool requested, showing its attributes and members associated with it, in JSON format. 
 * Error Code: None.
 
 ### Example Request:
-`curl -X GET http://localhost:8080/quantum/v1.0/pools/2`
+`curl -X GET http://localhost:8080/quantum/v1.0/pools/2/`
 
 ### Example Response:
 `[
@@ -331,13 +331,13 @@ When an error occurs with the Floodlight controller, then error codes 5XX may be
 
 ## Operation: List Members by Pool.
 * HTTP Verb: **GET**.
-* URI: /quantum/v1.0/pools/"pool_id"/members
+* URI: /quantum/v1.0/pools/"pool_id"/members/
 * Parameter: pool_id - Identifier of the Pool.
 * Success: Returns a list containing all the Members ordered by Pools, showing their attributes in JSON format. 
 * Error Code: None.
 
 ### Example Request:
-`curl -X GET http://localhost:8080/quantum/v1.0/pools/1/members`
+`curl -X GET http://localhost:8080/quantum/v1.0/pools/1/members/`
 
 ### Example Response:
 `[
@@ -365,7 +365,7 @@ When an error occurs with the Floodlight controller, then error codes 5XX may be
 
 ## Operation: Associate Monitor with a Pool.
 * HTTP Verb: **POST** or **PUT**.
-* URI: /quantum/v1.0/pools/"pool_id"/health_monitors
+* URI: /quantum/v1.0/pools/"pool_id"/health_monitors/
 * Parameter: pool_id - Identifier of the Pool.
 * Success: Returns the updated Monitor, showing its attributes in JSON format. 
 * Error Code: 400 (Bad Request).
@@ -376,7 +376,7 @@ When an error occurs with the Floodlight controller, then error codes 5XX may be
 * type: The protocol used to query the members associated to the Pool being monitored by this element. Only ICMP available.
 
 ### Example Request:
-`curl -X POST -d '{"id":"2","address":"10.0.0.20","name":"monitor2","type":"icmp"}' http://localhost:8080/quantum/v1.0/pools/3/health_monitors`
+`curl -X POST -d '{"id":"2","address":"10.0.0.20","name":"monitor2","type":"icmp"}' http://localhost:8080/quantum/v1.0/pools/3/health_monitors/`
 
 ### Example Response:
 `[
@@ -395,13 +395,13 @@ When an error occurs with the Floodlight controller, then error codes 5XX may be
 
 ## Operation: Dissociate Monitor with a Pool.
 * HTTP Verb: **DELETE**.
-* URI: /quantum/v1.0/pools/"pool_id"/health\_monitors/"monitor_id"
+* URI: /quantum/v1.0/pools/"pool_id"/health\_monitors/"monitor_id"/
 * Parameters: pool_id - Identifier of the Pool, monitor_id - Identifier of the Monitor.
 * Success code: 200 (Success)
 * Error Code: 404 (Not Found).
 
 ### Example Request:
-`curl -X DELETE http://localhost:8080/quantum/v1.0/pools/3/health_monitors/1`
+`curl -X DELETE http://localhost:8080/quantum/v1.0/pools/3/health_monitors/1/`
 
 ### Example Response:
 `{
@@ -418,7 +418,7 @@ When an error occurs with the Floodlight controller, then error codes 5XX may be
 * Error Code: None.
 
 ### Example Request:
-`curl -X GET http://localhost:8080/quantum/v1.0/pools/1/health_monitors`
+`curl -X GET http://localhost:8080/quantum/v1.0/pools/1/health_monitors/`
 
 ### Example Response:
 `[
@@ -442,13 +442,13 @@ When an error occurs with the Floodlight controller, then error codes 5XX may be
 
 ## Operation: List Pool Statistics.
 * HTTP Verb: **GET**.
-* URI: /quantum/v1.0/pools/"pool_id"/stats
+* URI: /quantum/v1.0/pools/"pool_id"/stats/
 * Parameters: pool_id - Identifier of the Pool.
 * Success: Returns a list containing the transmitted and received bytes and the active flows, by the Pool identified by pool_id.
 * Error Code: None.
 
 ### Example Request:
-`curl -X GET http://localhost:8080/quantum/v1.0/pools/2/stats`
+`curl -X GET http://localhost:8080/quantum/v1.0/pools/2/stats/`
 
 ### Example Response:
 `{
@@ -460,14 +460,14 @@ When an error occurs with the Floodlight controller, then error codes 5XX may be
 
 ## Operation: Prioritize a Member of a Pool.
 * HTTP Verb: **POST** or **PUT**.
-* URI:/quantum/v1.0/pools/"pool_id"/members/"member_id" 
+* URI:/quantum/v1.0/pools/"pool_id"/members/"member_id"/ 
 * Parameter: pool_id - Identifier of the Pool, member_id - Identifier of the Member.
 * Success Code: 200 (Success)
 * Error Code: 404 (Not Found).
 * Description: Select a pool and a member, increase weight of a member from that pool, and adjust other members weight, in order to have a biased towards this member, increasing its chances to be selected by the WRR algorithm.
 
 ### Example Request:
-`curl -X POST http://localhost:8080/quantum/v1.0/pools/1/members/1`
+`curl -X POST http://localhost:8080/quantum/v1.0/pools/1/members/1/`
 
 ### Example Response:
 `[
@@ -571,13 +571,13 @@ When an error occurs with the Floodlight controller, then error codes 5XX may be
 
 ## Operation: Set Member Weight.
 * HTTP Verb: **POST** or **PUT**.
-* URI: /quantum/v1.0/members/"member_id"/"weight_value" 
+* URI: /quantum/v1.0/members/"member_id"/"weight_value"/ 
 * Parameter: member_id - Identifier of the Member, weight_value - Integer value between 1 and 10.
 * Success Code: 200 (Success)
 * Error Code: 404 (Not Found), 415 (Unsupported Media Type)
 
 ### Example Request:
-`curl -X POST http://localhost:8080/quantum/v1.0/members/1/7`
+`curl -X POST http://localhost:8080/quantum/v1.0/members/1/7/`
 
 ### Example Response:
 `{
@@ -587,13 +587,13 @@ When an error occurs with the Floodlight controller, then error codes 5XX may be
 
 ## Operation: Delete a Member.
 * HTTP Verb: **DELETE**.
-* URI: /quantum/v1.0/members/"member_id" 
+* URI: /quantum/v1.0/members/"member_id"/ 
 * Parameter: member_id - Identifier of the Member.
 * Success Code: 200 (Success)
 * Error Code: 404 (Not Found).
 
 ### Example Request:
-`curl -X DELETE http://localhost:8080/quantum/v1.0/members/3`
+`curl -X DELETE http://localhost:8080/quantum/v1.0/members/3/`
 
 
 ### Example Response:
@@ -640,13 +640,13 @@ When an error occurs with the Floodlight controller, then error codes 5XX may be
 
 ## Operation: Get a Member.
 * HTTP Verb: **GET**.
-* URI: /quantum/v1.0/members/"member_id" 
+* URI: /quantum/v1.0/members/"member_id"/ 
 * Parameter: member_id - Identifier of the Member.
 * Success: Returns the Member requested, showing its attributes, in JSON format. 
 * Error Code: None.
 
 ### Example Request:
-`curl -X GET http://localhost:8080/quantum/v1.0/members/3`
+`curl -X GET http://localhost:8080/quantum/v1.0/members/3/`
 
 ### Example Response:
 `[
@@ -751,13 +751,13 @@ When an error occurs with the Floodlight controller, then error codes 5XX may be
 ## Monitors
 ## Operation: Enable/Disable Monitors.
 * HTTP Verb: **POST** or **PUT**.
-* URI: /quantum/v1.0/health_monitors/"status"
+* URI: /quantum/v1.0/health_monitors/all/"status"/
 * Parameter: status - "Enable" or "Disable", according to the intentions of the user.
 * Success: 200 (Success)
 * Error Code: 409 (Conflict). If it is not possible to cancel or start monitoring, then an error is sent to the client.
 
 ### Example Request:
-`curl -X POST http://localhost:8080/quantum/v1.0/health_monitors/enable/`
+`curl -X POST http://localhost:8080/quantum/v1.0/health_monitors/all/enable/`
 
 ### Example Response:
 `{
@@ -768,13 +768,13 @@ When an error occurs with the Floodlight controller, then error codes 5XX may be
 
 ## Operation: Change Period of Monitors.
 * HTTP Verb: **POST** or **PUT**.
-* URI: /quantum/v1.0/health_monitors/monitors/"period"
+* URI: /quantum/v1.0/health_monitors/monitors/"period"/
 * Parameter: period - Integer that represents the seconds that Monitors have to wait between querying the Members.
 * Success: 200 (Success)
 * Error Code: 400 (Bad Request). If the parameter "period" is badly formatted. 
 
 ### Example Request:
-`curl -X POST http://localhost:8080/quantum/v1.0/health_monitors/monitors/13`
+`curl -X POST http://localhost:8080/quantum/v1.0/health_monitors/monitors/13/`
 
 ### Example Response:
 `{
@@ -808,13 +808,13 @@ When an error occurs with the Floodlight controller, then error codes 5XX may be
 
 ## Operation: Delete a Monitor.
 * HTTP Verb: **DELETE**.
-* URI: /quantum/v1.0/health_monitors/"monitor_id" 
+* URI: /quantum/v1.0/health_monitors/"monitor_id"/
 * Parameter: monitor_id - Identifier of the Monitor.
 * Success Code: 200 (Success)
 * Error Code: 404 (Not Found).
 
 ### Example Request:
-`curl -X DELETE http://localhost:8080/quantum/v1.0/health_monitors/1`
+`curl -X DELETE http://localhost:8080/quantum/v1.0/health_monitors/1/`
 
 ### Example Response:
 `{
@@ -859,13 +859,13 @@ When an error occurs with the Floodlight controller, then error codes 5XX may be
 
 ## Operation: Get a Monitor.
 * HTTP Verb: **GET**.
-* URI: /quantum/v1.0/health_monitors/"monitor_id" 
+* URI: /quantum/v1.0/health_monitors/"monitor_id"/ 
 * Parameter: monitor_id - Identifier of the Monitor.
 * Success: Returns the Monitor requested, showing its attributes, in JSON format. 
 * Error Code: None.
 
 ### Example Request:
-`curl -X GET http://localhost:8080/quantum/v1.0/health_monitors/1`
+`curl -X GET http://localhost:8080/quantum/v1.0/health_monitors/1/`
 
 ### Example Response:
 `[
