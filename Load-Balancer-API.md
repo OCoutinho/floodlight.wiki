@@ -940,13 +940,13 @@ When an error occurs with the Floodlight controller, then error codes 5XX may be
 ***
 
 ## Operation: Clear All Instances of Vips,Pools, Members and Monitors.
-* HTTP Verb: **POST** or **PUT**.
+* HTTP Verb: **DELETE**.
 * URI: /quantum/v1.0/clear/ 
 * Success: 200 (Success)
 * Error Code: 400 (Bad Request). 
 
 ### Example Request:
-`curl -X POST http://localhost:8080/quantum/v1.0/clear/`
+`curl -X DELETE http://localhost:8080/quantum/v1.0/clear/`
 
 ### Example Response:
 `{"status" : "All Vips, Pools, Members and Monitors have been deleted "}`
